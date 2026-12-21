@@ -1,0 +1,30 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var pivotIndex = function(nums) {
+    let totalsum=0;
+    let leftsum=0;
+
+    for(let i=0;i<nums.length;i++)
+    {
+        totalsum += nums[i];
+    }
+
+    for(let i=0;i<nums.length;i++)
+    {
+        let rightsum =totalsum-leftsum-nums[i];
+    
+
+        if(leftsum==rightsum)
+       {
+            return i;
+        }
+
+        leftsum += nums[i];
+    }
+
+    return -1;
+
+
+};
